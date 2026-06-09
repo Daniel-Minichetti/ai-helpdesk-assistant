@@ -1,0 +1,106 @@
+[
+  {
+    "id": "tmpl-dev-001",
+    "name": "Slow Computer Performance",
+    "category": "device_troubleshooting",
+    "description": "Diagnose and resolve common causes of slow PC performance.",
+    "tags": ["performance", "slow", "hardware", "windows", "cpu", "memory"],
+    "created_at": "2024-01-01T00:00:00+00:00",
+    "steps": [
+      {
+        "order": 1,
+        "title": "Check CPU and memory usage",
+        "action": "Open Task Manager (Ctrl+Shift+Esc) > Performance tab",
+        "details": "Sustained CPU >90% or memory >85% indicates a resource bottleneck."
+      },
+      {
+        "order": 2,
+        "title": "Identify high-resource processes",
+        "action": "Task Manager > Processes tab, sort by CPU or Memory",
+        "details": "Note any unexpected processes consuming significant resources."
+      },
+      {
+        "order": 3,
+        "title": "Check disk health",
+        "action": "Open Disk Management or run: chkdsk C: /f /r in elevated CMD",
+        "details": "A failing HDD is one of the most common causes of slow performance."
+      },
+      {
+        "order": 4,
+        "title": "Scan for malware",
+        "action": "Run a full scan with Windows Defender or corporate AV solution",
+        "details": "Malware running in the background will degrade performance significantly."
+      },
+      {
+        "order": 5,
+        "title": "Disable startup programs",
+        "action": "Task Manager > Startup tab, disable non-essential entries",
+        "details": "Too many startup items slow boot time and consume background resources."
+      },
+      {
+        "order": 6,
+        "title": "Check for Windows updates",
+        "action": "Settings > Windows Update > Check for updates",
+        "details": "Pending updates sometimes cause high CPU usage due to background processing."
+      },
+      {
+        "order": 7,
+        "title": "Clean temp files",
+        "action": "Run Disk Cleanup or the Storage Sense tool",
+        "details": "Delete temporary files, recycle bin, and system files to free disk space."
+      }
+    ]
+  },
+  {
+    "id": "tmpl-dev-002",
+    "name": "Blue Screen of Death (BSOD) Diagnosis",
+    "category": "device_troubleshooting",
+    "description": "Steps to diagnose and resolve recurring Windows BSOD crashes.",
+    "tags": ["bsod", "crash", "windows", "bluescreen", "driver"],
+    "created_at": "2024-01-01T00:00:00+00:00",
+    "steps": [
+      {
+        "order": 1,
+        "title": "Record the stop code",
+        "action": "Note the STOP error code displayed on the blue screen (e.g., IRQL_NOT_LESS_OR_EQUAL)",
+        "details": "The stop code is the primary diagnostic identifier — search it in the MS KB."
+      },
+      {
+        "order": 2,
+        "title": "Check Windows Event Viewer",
+        "action": "Event Viewer > Windows Logs > System, filter for Critical and Error events",
+        "details": "Look for events immediately before the crash time."
+      },
+      {
+        "order": 3,
+        "title": "Analyze minidump files",
+        "action": "Use WinDbg or WhoCrashed to analyze C:\\Windows\\Minidump files",
+        "details": "Minidump analysis identifies the failing driver or module."
+      },
+      {
+        "order": 4,
+        "title": "Update or roll back drivers",
+        "action": "Device Manager > right-click suspect device > Update driver or Roll Back Driver",
+        "details": "Faulty display or network drivers are the most common BSOD culprits."
+      },
+      {
+        "order": 5,
+        "title": "Run memory diagnostic",
+        "action": "Search for 'Windows Memory Diagnostic' and schedule a scan on next restart",
+        "details": "Faulty RAM is a frequent cause of random BSODs."
+      },
+      {
+        "order": 6,
+        "title": "Check for overheating",
+        "action": "Use HWInfo or SpeedFan to monitor CPU and GPU temperatures under load",
+        "details": "Throttling or shutdown due to heat can manifest as BSODs."
+      },
+      {
+        "order": 7,
+        "title": "Run System File Checker",
+        "action": "Run: sfc /scannow in an elevated command prompt",
+        "details": "Repairs corrupted Windows system files that may be causing crashes."
+      }
+    ]
+  }
+]

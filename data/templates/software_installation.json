@@ -1,0 +1,100 @@
+[
+  {
+    "id": "tmpl-sw-001",
+    "name": "Standard Software Installation (Windows)",
+    "category": "software_installation",
+    "description": "Step-by-step guide for installing approved software on Windows endpoints.",
+    "tags": ["software", "windows", "installation", "endpoint"],
+    "created_at": "2024-01-01T00:00:00+00:00",
+    "steps": [
+      {
+        "order": 1,
+        "title": "Verify software is on the approved list",
+        "action": "Check the software catalog or ITSM system",
+        "details": "Do not proceed with unapproved software. Escalate if a new title is needed."
+      },
+      {
+        "order": 2,
+        "title": "Check system requirements",
+        "action": "Confirm the device meets minimum hardware/OS requirements",
+        "details": "Right-click 'This PC' > Properties to view OS version and RAM."
+      },
+      {
+        "order": 3,
+        "title": "Download the installer",
+        "action": "Obtain installer from the internal software portal or vendor site",
+        "details": "Always use official sources. Verify checksum if provided."
+      },
+      {
+        "order": 4,
+        "title": "Run installer as administrator",
+        "action": "Right-click the installer > Run as administrator",
+        "details": "If UAC prompt appears, click Yes. Use admin credentials if required."
+      },
+      {
+        "order": 5,
+        "title": "Complete installation wizard",
+        "action": "Follow on-screen prompts, accept license agreement",
+        "details": "Use default install path unless policy requires otherwise."
+      },
+      {
+        "order": 6,
+        "title": "Apply license or activate",
+        "action": "Enter license key or log in to activate",
+        "details": "Retrieve license key from the software asset management system."
+      },
+      {
+        "order": 7,
+        "title": "Verify installation",
+        "action": "Launch the application and confirm it opens correctly",
+        "details": "Check version number matches the expected version."
+      }
+    ]
+  },
+  {
+    "id": "tmpl-sw-002",
+    "name": "Installation Failure Troubleshooting",
+    "category": "software_installation",
+    "description": "Diagnose and resolve common software installation failures.",
+    "tags": ["software", "installation", "error", "troubleshooting"],
+    "created_at": "2024-01-01T00:00:00+00:00",
+    "steps": [
+      {
+        "order": 1,
+        "title": "Note the exact error message",
+        "action": "Screenshot or write down the full error message and error code",
+        "details": "Error codes speed up diagnosis significantly."
+      },
+      {
+        "order": 2,
+        "title": "Check available disk space",
+        "action": "Ensure at least 2x the installer size is free on the target drive",
+        "details": "Open File Explorer > right-click drive > Properties."
+      },
+      {
+        "order": 3,
+        "title": "Temporarily disable antivirus",
+        "action": "Pause real-time protection during installation",
+        "details": "Re-enable immediately after installation completes."
+      },
+      {
+        "order": 4,
+        "title": "Check Windows Event Viewer",
+        "action": "Open Event Viewer > Windows Logs > Application for install errors",
+        "details": "Filter by error level and sort by time to find relevant entries."
+      },
+      {
+        "order": 5,
+        "title": "Clear temp files",
+        "action": "Run %temp% and delete all files, then retry installation",
+        "details": "Some installers fail due to corrupted temp files from a previous attempt."
+      },
+      {
+        "order": 6,
+        "title": "Run installer in compatibility mode",
+        "action": "Right-click installer > Properties > Compatibility tab",
+        "details": "Try Windows 8 or Windows 7 compatibility mode if the app is older."
+      }
+    ]
+  }
+]

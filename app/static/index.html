@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Help Desk Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">🤖</div>
+        <div class="logo-text">
+          <span class="logo-title">Help Desk AI</span>
+          <span class="logo-sub">Powered by Claude</span>
+        </div>
+      </div>
+      <ul class="nav-list">
+        <li><a class="nav-item active" data-section="chat">
+          <span class="nav-icon">💬</span><span>Chat Support</span>
+        </a></li>
+        <li><a class="nav-item" data-section="workflows">
+          <span class="nav-icon">📋</span><span>Guided Workflows</span>
+        </a></li>
+        <li><a class="nav-item" data-section="templates">
+          <span class="nav-icon">📑</span><span>Templates</span>
+        </a></li>
+        <li><a class="nav-item" data-section="kb">
+          <span class="nav-icon">📚</span><span>Knowledge Base</span>
+        </a></li>
+      </ul>
+    </nav>
+
+    <!-- Main content -->
+    <main class="content">
+
+      <!-- ── CHAT SECTION ── -->
+      <section id="section-chat" class="section active">
+        <div class="section-header">
+          <h1>Chat Support</h1>
+          <p>Describe your issue and get instant AI-powered recommendations.</p>
+        </div>
+
+        <div class="chat-layout">
+          <!-- Issue analyzer -->
+          <div class="analyze-panel card">
+            <h2>Analyze Issue</h2>
+            <div class="form-group">
+              <label>Describe your issue</label>
+              <textarea id="issue-desc" rows="4" placeholder="e.g. I can't log in to my Outlook account after the password expired..."></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Device type (optional)</label>
+                <input id="device-type" type="text" placeholder="e.g. Laptop, Desktop" />
+              </div>
+              <div class="form-group">
+                <label>Operating system (optional)</label>
+                <input id="os-type" type="text" placeholder="e.g. Windows 11, macOS" />
+              </div>
+            </div>
+            <button class="btn btn-primary" id="analyze-btn">Analyze Issue</button>
+
+            <div id="analysis-result" class="analysis-result hidden"></div>
+          </div>
+
+          <!-- Chat window -->
+          <div class="chat-panel card">
+            <h2>Support Chat</h2>
+            <div id="chat-messages" class="chat-messages">
+              <div class="message assistant">
+                <div class="message-bubble">
+                  Hi! I'm your AI help desk assistant. Describe your issue above to get a quick analysis, or just type your question here.
+                </div>
+              </div>
+            </div>
+            <div class="chat-input-row">
+              <input id="chat-input" type="text" placeholder="Type a message..." />
+              <button class="btn btn-primary" id="chat-send-btn">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── WORKFLOWS SECTION ── -->
+      <section id="section-workflows" class="section hidden">
+        <div class="section-header">
+          <h1>Guided Workflows</h1>
+          <p>Step-by-step AI-guided troubleshooting for common issues.</p>
+        </div>
+
+        <div id="workflow-picker" class="workflow-picker">
+          <div class="workflow-card card" data-workflow="password_reset">
+            <div class="wf-icon">🔐</div>
+            <h3>Password Reset</h3>
+            <p>Account locked, expired password, or forgotten credentials.</p>
+            <button class="btn btn-primary">Start Workflow</button>
+          </div>
+          <div class="workflow-card card" data-workflow="software_installation">
+            <div class="wf-icon">💿</div>
+            <h3>Software Installation</h3>
+            <p>Install, update, or troubleshoot application failures.</p>
+            <button class="btn btn-primary">Start Workflow</button>
+          </div>
+          <div class="workflow-card card" data-workflow="network_connectivity">
+            <div class="wf-icon">🌐</div>
+            <h3>Network Connectivity</h3>
+            <p>No internet, Wi-Fi issues, VPN failures, or slow connections.</p>
+            <button class="btn btn-primary">Start Workflow</button>
+          </div>
+          <div class="workflow-card card" data-workflow="device_troubleshooting">
+            <div class="wf-icon">🖥️</div>
+            <h3>Device Troubleshooting</h3>
+            <p>Slow performance, crashes, hardware issues, or BSODs.</p>
+            <button class="btn btn-primary">Start Workflow</button>
+          </div>
+        </div>
+
+        <div id="workflow-runner" class="workflow-runner hidden">
+          <div class="workflow-runner-header">
+            <button class="btn btn-ghost" id="workflow-back-btn">← Back to workflows</button>
+            <span id="workflow-title-label" class="workflow-title"></span>
+            <span id="workflow-step-counter" class="step-counter"></span>
+          </div>
+
+          <div id="workflow-context-input" class="card workflow-context-input">
+            <label>Briefly describe your specific issue (optional)</label>
+            <input id="workflow-context" type="text" placeholder="e.g. Error code 0x80070005 when installing Office 365" />
+            <button class="btn btn-primary" id="workflow-start-btn">Start guided steps</button>
+          </div>
+
+          <div id="workflow-step-panel" class="card hidden">
+            <div id="workflow-instruction" class="workflow-instruction"></div>
+            <div id="workflow-question" class="workflow-question"></div>
+            <div id="workflow-options" class="workflow-options"></div>
+            <div id="workflow-loading" class="loading hidden">Thinking…</div>
+          </div>
+
+          <div id="workflow-success" class="card workflow-success hidden">
+            <div class="success-icon">✅</div>
+            <h3 id="workflow-success-msg"></h3>
+            <p>Would you like to save this resolution to the Knowledge Base?</p>
+            <button class="btn btn-primary" id="workflow-save-kb-btn">Save to Knowledge Base</button>
+            <button class="btn btn-ghost" id="workflow-restart-btn">Start a new workflow</button>
+          </div>
+
+          <div id="workflow-escalate" class="card workflow-escalate hidden">
+            <div class="escalate-icon">🆘</div>
+            <h3>Escalation Required</h3>
+            <p>This issue requires assistance from a live support agent. Please contact the IT help desk.</p>
+            <div class="escalate-info">
+              <p><strong>Phone:</strong> <span id="esc-phone">Contact your IT help desk</span></p>
+              <p><strong>Email:</strong> <span id="esc-email">helpdesk@yourcompany.com</span></p>
+              <p><strong>Ticket reference:</strong> <span id="esc-ref"></span></p>
+            </div>
+            <button class="btn btn-ghost" id="workflow-escalate-restart-btn">Start a new workflow</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TEMPLATES SECTION ── -->
+      <section id="section-templates" class="section hidden">
+        <div class="section-header-row">
+          <div>
+            <h1>Troubleshooting Templates</h1>
+            <p>Reusable step-by-step procedures for common IT scenarios.</p>
+          </div>
+          <button class="btn btn-primary" id="new-template-btn">+ New Template</button>
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-btn active" data-category="">All</button>
+          <button class="filter-btn" data-category="password_reset">Password Reset</button>
+          <button class="filter-btn" data-category="software_installation">Software</button>
+          <button class="filter-btn" data-category="network_connectivity">Network</button>
+          <button class="filter-btn" data-category="device_troubleshooting">Device</button>
+        </div>
+
+        <div id="templates-grid" class="templates-grid"></div>
+
+        <!-- Template detail modal -->
+        <div id="template-modal" class="modal hidden">
+          <div class="modal-backdrop"></div>
+          <div class="modal-content card">
+            <div class="modal-header">
+              <h2 id="modal-template-name"></h2>
+              <button class="btn btn-ghost modal-close-btn">✕</button>
+            </div>
+            <p id="modal-template-desc" class="modal-desc"></p>
+            <div id="modal-template-steps" class="template-steps"></div>
+          </div>
+        </div>
+
+        <!-- New template form -->
+        <div id="new-template-modal" class="modal hidden">
+          <div class="modal-backdrop"></div>
+          <div class="modal-content card">
+            <div class="modal-header">
+              <h2>Create New Template</h2>
+              <button class="btn btn-ghost new-template-close-btn">✕</button>
+            </div>
+            <div class="form-group">
+              <label>Template name</label>
+              <input id="new-tmpl-name" type="text" placeholder="e.g. Printer Not Found" />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="new-tmpl-category">
+                <option value="password_reset">Password Reset</option>
+                <option value="software_installation">Software Installation</option>
+                <option value="network_connectivity">Network Connectivity</option>
+                <option value="device_troubleshooting">Device Troubleshooting</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="new-tmpl-desc" rows="2" placeholder="Brief description of when to use this template"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Tags (comma separated)</label>
+              <input id="new-tmpl-tags" type="text" placeholder="e.g. printer, hardware, windows" />
+            </div>
+            <div class="form-group">
+              <label>Steps (one per line)</label>
+              <textarea id="new-tmpl-steps" rows="6" placeholder="Step 1 description&#10;Step 2 description&#10;Step 3 description"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-ghost new-template-close-btn">Cancel</button>
+              <button class="btn btn-primary" id="save-template-btn">Save Template</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── KNOWLEDGE BASE SECTION ── -->
+      <section id="section-kb" class="section hidden">
+        <div class="section-header-row">
+          <div>
+            <h1>Knowledge Base</h1>
+            <p>AI-generated articles from resolved support tickets.</p>
+          </div>
+          <button class="btn btn-primary" id="generate-kb-btn">+ Generate Article</button>
+        </div>
+
+        <div class="search-row">
+          <input id="kb-search" type="text" placeholder="Search articles…" />
+          <button class="btn btn-secondary" id="kb-search-btn">Search</button>
+        </div>
+
+        <div id="kb-articles-list" class="kb-articles-list"></div>
+
+        <!-- KB Article modal -->
+        <div id="kb-modal" class="modal hidden">
+          <div class="modal-backdrop"></div>
+          <div class="modal-content card kb-modal-content">
+            <div class="modal-header">
+              <h2 id="kb-modal-title"></h2>
+              <button class="btn btn-ghost kb-modal-close-btn">✕</button>
+            </div>
+            <div id="kb-modal-body" class="kb-article-body"></div>
+          </div>
+        </div>
+
+        <!-- Generate KB article modal -->
+        <div id="generate-kb-modal" class="modal hidden">
+          <div class="modal-backdrop"></div>
+          <div class="modal-content card">
+            <div class="modal-header">
+              <h2>Generate KB Article</h2>
+              <button class="btn btn-ghost generate-kb-close-btn">✕</button>
+            </div>
+            <div class="form-group">
+              <label>Issue description</label>
+              <textarea id="gen-kb-issue" rows="3" placeholder="Describe the original issue that was resolved"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Resolution steps (one per line)</label>
+              <textarea id="gen-kb-steps" rows="5" placeholder="Step 1 that was performed&#10;Step 2 that was performed"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="gen-kb-category">
+                <option value="password_reset">Password Reset</option>
+                <option value="software_installation">Software Installation</option>
+                <option value="network_connectivity">Network Connectivity</option>
+                <option value="device_troubleshooting">Device Troubleshooting</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tags (comma separated)</label>
+              <input id="gen-kb-tags" type="text" placeholder="e.g. outlook, email, password" />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-ghost generate-kb-close-btn">Cancel</button>
+              <button class="btn btn-primary" id="gen-kb-submit-btn">Generate Article</button>
+            </div>
+            <div id="gen-kb-loading" class="loading hidden">Generating article with AI…</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

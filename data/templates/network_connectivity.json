@@ -1,0 +1,100 @@
+[
+  {
+    "id": "tmpl-net-001",
+    "name": "No Internet Access - Windows",
+    "category": "network_connectivity",
+    "description": "Systematic troubleshooting for a Windows device with no internet connectivity.",
+    "tags": ["network", "internet", "windows", "connectivity", "wifi"],
+    "created_at": "2024-01-01T00:00:00+00:00",
+    "steps": [
+      {
+        "order": 1,
+        "title": "Check physical connections",
+        "action": "Verify ethernet cable is firmly seated, or Wi-Fi adapter is enabled",
+        "details": "Look for the network icon in the system tray. A red X means no connection."
+      },
+      {
+        "order": 2,
+        "title": "Run Windows Network Diagnostics",
+        "action": "Right-click the network icon > Troubleshoot problems",
+        "details": "Windows will attempt to auto-diagnose and fix common issues."
+      },
+      {
+        "order": 3,
+        "title": "Release and renew IP address",
+        "action": "Open CMD as admin, run: ipconfig /release then ipconfig /renew",
+        "details": "This forces the device to request a new IP from the DHCP server."
+      },
+      {
+        "order": 4,
+        "title": "Flush DNS cache",
+        "action": "Run: ipconfig /flushdns in an elevated command prompt",
+        "details": "Clears stale DNS entries that may be causing resolution failures."
+      },
+      {
+        "order": 5,
+        "title": "Ping the gateway",
+        "action": "Run: ipconfig to find Default Gateway, then ping <gateway IP>",
+        "details": "Successful ping means local network is working; issue is likely upstream."
+      },
+      {
+        "order": 6,
+        "title": "Reset TCP/IP stack",
+        "action": "Run: netsh int ip reset and netsh winsock reset, then restart",
+        "details": "This resets network stack to defaults. Requires a reboot to take effect."
+      },
+      {
+        "order": 7,
+        "title": "Check proxy settings",
+        "action": "Settings > Network & Internet > Proxy — disable if not required",
+        "details": "Incorrect proxy settings are a common cause of browser-only connectivity issues."
+      }
+    ]
+  },
+  {
+    "id": "tmpl-net-002",
+    "name": "VPN Connection Troubleshooting",
+    "category": "network_connectivity",
+    "description": "Resolve common VPN connection failures for remote workers.",
+    "tags": ["vpn", "remote", "network", "connectivity"],
+    "created_at": "2024-01-01T00:00:00+00:00",
+    "steps": [
+      {
+        "order": 1,
+        "title": "Confirm internet connectivity first",
+        "action": "Verify the device can reach a public website without VPN",
+        "details": "VPN cannot connect if base internet access is unavailable."
+      },
+      {
+        "order": 2,
+        "title": "Check VPN client version",
+        "action": "Verify the VPN client is up to date",
+        "details": "Outdated VPN clients often fail after server-side updates."
+      },
+      {
+        "order": 3,
+        "title": "Verify credentials",
+        "action": "Confirm username and password are correct, MFA token is current",
+        "details": "TOTP codes expire every 30 seconds — ensure system clock is accurate."
+      },
+      {
+        "order": 4,
+        "title": "Try alternate VPN gateway",
+        "action": "Switch to a different VPN server/region in the client settings",
+        "details": "The primary gateway may be under maintenance or overloaded."
+      },
+      {
+        "order": 5,
+        "title": "Check firewall rules",
+        "action": "Temporarily disable the local firewall and retry the VPN connection",
+        "details": "Re-enable after testing. UDP 1194 or TCP 443 must be open for most VPN protocols."
+      },
+      {
+        "order": 6,
+        "title": "Reinstall VPN client",
+        "action": "Uninstall VPN client, download the latest version, reinstall",
+        "details": "Removes corrupted config files that can prevent connection."
+      }
+    ]
+  }
+]
